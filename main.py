@@ -1,5 +1,5 @@
-"""Write the iced matcha latte recipe to /output/entry.txt for the judge."""
-import os
+"""Entry program: writes the judged matcha recipe to /output/entry.txt."""
+from pathlib import Path
 
 ENTRY = """Perfect Iced Matcha Latte (350 g glass): 4 g ceremonial matcha, 60 g water at 75 C, 12 g honey, 180 g cold milk, 90 g ice.
 1. Sift matcha into a bowl.
@@ -10,9 +10,9 @@ Ratio: 1 g matcha : 15 g water : 45 g milk."""
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
